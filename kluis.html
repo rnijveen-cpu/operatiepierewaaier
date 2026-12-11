@@ -1,1 +1,207 @@
-<!doctype html><html lang="nl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>De kluis · Operatie Pierewaaier</title><link rel="stylesheet" href="style.css"></head><body><main class="wrap"><header class="hero"><div class="stamp">ALLE AGENTEN VERZAMELD?</div><h1>De gezamenlijke kluis</h1><p>Zeven letters. Eén gezamenlijke code.</p></header><section class="panel vault"><div style="font-size:70px">🔐</div><p>Leg de zeven verzamelde letters bij elkaar en vorm de code.</p><div class="slots">_ _ _ _ _ _ _</div><input id="code" maxlength="7" placeholder="7 letters" autocomplete="off" aria-label="Gezamenlijke code"><br><button onclick="unlock()">Open de kluis</button><div id="feedback" class="feedback" aria-live="polite"></div><div id="prize" hidden><h2 class="success">KLUIS GEOPEND!</h2><div style="font-size:64px">🎉🎁🎉</div><p>Missie geslaagd! Jullie hebben samen één cadeaubon gewonnen.</p><p>Gefeliciteerd, agenten!</p></div></section><footer>OPERATIE PIEREWAAIER · EINDE MISSIE</footer></main><script>function unlock(){const c=document.getElementById('code').value.trim().toUpperCase();const f=document.getElementById('feedback');if(c==='JACKPOT'){document.getElementById('prize').hidden=false;f.textContent='';}else{f.textContent='De kluis blijft gesloten. Controleer de zeven letters en probeer opnieuw.';}}</script></body></html>
+
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>De kluis · Operatie Pierewaaier</title>
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: #101827;
+  color: #f6f1e5;
+  font-family: Arial, Helvetica, sans-serif;
+  line-height: 1.5;
+}
+
+.wrap {
+  max-width: 760px;
+  margin: auto;
+  padding: 22px;
+}
+
+.hero {
+  text-align: center;
+  padding: 30px 15px 24px;
+}
+
+.stamp {
+  display: inline-block;
+  border: 2px solid #d6aa52;
+  color: #e8c77d;
+  padding: 5px 12px;
+  letter-spacing: 2px;
+  font-size: 12px;
+}
+
+h1 {
+  font-size: clamp(30px, 7vw, 48px);
+  color: #f0c66c;
+  margin: 18px 0 8px;
+}
+
+.panel {
+  background: #1b293c;
+  border: 1px solid #45536a;
+  border-radius: 18px;
+  padding: 30px 20px;
+  margin: 14px 0;
+}
+
+.vault { text-align: center; }
+
+.lock {
+  font-size: 70px;
+  margin-bottom: 12px;
+}
+
+.slots {
+  font-size: clamp(28px, 7vw, 44px);
+  letter-spacing: 8px;
+  color: #f0c66c;
+  font-weight: bold;
+  margin: 35px 0 18px;
+}
+
+.label {
+  font-weight: bold;
+  margin: 20px 0 10px;
+}
+
+input {
+  display: block;
+  width: 100%;
+  max-width: 380px;
+  margin: 0 auto 15px;
+  padding: 17px 12px;
+  font-size: 27px;
+  letter-spacing: 5px;
+  text-align: center;
+  text-transform: uppercase;
+  border-radius: 10px;
+  border: 2px solid #d6aa52;
+  background: white;
+  color: #172033;
+}
+
+button {
+  background: #d6aa52;
+  color: #152033;
+  border: 0;
+  border-radius: 10px;
+  padding: 14px 25px;
+  font-size: 17px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+button:hover { background: #edc66d; }
+
+.feedback {
+  min-height: 35px;
+  margin-top: 18px;
+  font-weight: bold;
+}
+
+.success { color: #a6e3b2; }
+
+.prize {
+  margin-top: 25px;
+  padding: 20px;
+  border: 1px solid #d6aa52;
+  border-radius: 14px;
+}
+
+.prize-icon { font-size: 65px; }
+
+footer {
+  text-align: center;
+  color: #8f9bad;
+  font-size: 11px;
+  letter-spacing: 2px;
+  padding: 25px;
+}
+</style>
+</head>
+
+<body>
+<main class="wrap">
+
+<header class="hero">
+  <div class="stamp">ALLE AGENTEN VERZAMELD?</div>
+  <h1>De gezamenlijke kluis</h1>
+  <p>Zeven letters. Eén gezamenlijke code.</p>
+</header>
+
+<section class="panel vault">
+
+  <div class="lock">🔐</div>
+
+  <p>
+    Leg de zeven verzamelde letters bij elkaar
+    en vorm de gezamenlijke code.
+  </p>
+
+  <div class="slots">_ _ _ _ _ _ _</div>
+
+  <p class="label">
+    Vul hier de zeven letters in:
+  </p>
+
+  <form onsubmit="unlock(); return false;">
+    <input
+      id="code"
+      type="text"
+      maxlength="7"
+      placeholder="7 LETTERS"
+      autocomplete="off"
+      autocapitalize="characters"
+      spellcheck="false"
+      aria-label="Vul de zeven letters in"
+      required
+    >
+
+    <button type="submit">Open de kluis</button>
+  </form>
+
+  <div id="feedback" class="feedback" aria-live="polite"></div>
+
+  <div id="prize" class="prize" hidden>
+    <h2 class="success">KLUIS GEOPEND!</h2>
+    <div class="prize-icon">🎉🎁🎉</div>
+    <h2>Missie geslaagd!</h2>
+    <p>
+      Jullie hebben samen één cadeaubon gewonnen!
+    </p>
+    <p><strong>Gefeliciteerd, agenten!</strong></p>
+  </div>
+
+</section>
+
+<footer>
+  OPERATIE PIEREWAAIER · EINDE MISSIE
+</footer>
+
+</main>
+
+<script>
+function unlock() {
+  const input = document.getElementById("code");
+  const code = input.value.trim().toUpperCase();
+  const feedback = document.getElementById("feedback");
+
+  if (code === "JACKPOT") {
+    document.getElementById("prize").hidden = false;
+    feedback.textContent = "";
+    input.disabled = true;
+  } else {
+    feedback.textContent =
+      "De kluis blijft gesloten. Controleer de zeven letters en probeer opnieuw.";
+  }
+}
+</script>
+
+</body>
+</html>
