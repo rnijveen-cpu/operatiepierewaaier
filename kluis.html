@@ -1,207 +1,125 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="nl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>De kluis · Operatie Pierewaaier</title>
-<style>
-* { box-sizing: border-box; }
-
-body {
-  margin: 0;
-  background: #101827;
-  color: #f6f1e5;
-  font-family: Arial, Helvetica, sans-serif;
-  line-height: 1.5;
-}
-
-.wrap {
-  max-width: 760px;
-  margin: auto;
-  padding: 22px;
-}
-
-.hero {
-  text-align: center;
-  padding: 30px 15px 24px;
-}
-
-.stamp {
-  display: inline-block;
-  border: 2px solid #d6aa52;
-  color: #e8c77d;
-  padding: 5px 12px;
-  letter-spacing: 2px;
-  font-size: 12px;
-}
-
-h1 {
-  font-size: clamp(30px, 7vw, 48px);
-  color: #f0c66c;
-  margin: 18px 0 8px;
-}
-
-.panel {
-  background: #1b293c;
-  border: 1px solid #45536a;
-  border-radius: 18px;
-  padding: 30px 20px;
-  margin: 14px 0;
-}
-
-.vault { text-align: center; }
-
-.lock {
-  font-size: 70px;
-  margin-bottom: 12px;
-}
-
-.slots {
-  font-size: clamp(28px, 7vw, 44px);
-  letter-spacing: 8px;
-  color: #f0c66c;
-  font-weight: bold;
-  margin: 35px 0 18px;
-}
-
-.label {
-  font-weight: bold;
-  margin: 20px 0 10px;
-}
-
-input {
-  display: block;
-  width: 100%;
-  max-width: 380px;
-  margin: 0 auto 15px;
-  padding: 17px 12px;
-  font-size: 27px;
-  letter-spacing: 5px;
-  text-align: center;
-  text-transform: uppercase;
-  border-radius: 10px;
-  border: 2px solid #d6aa52;
-  background: white;
-  color: #172033;
-}
-
-button {
-  background: #d6aa52;
-  color: #152033;
-  border: 0;
-  border-radius: 10px;
-  padding: 14px 25px;
-  font-size: 17px;
-  font-weight: bold;
-  cursor: pointer;
-}
-
-button:hover { background: #edc66d; }
-
-.feedback {
-  min-height: 35px;
-  margin-top: 18px;
-  font-weight: bold;
-}
-
-.success { color: #a6e3b2; }
-
-.prize {
-  margin-top: 25px;
-  padding: 20px;
-  border: 1px solid #d6aa52;
-  border-radius: 14px;
-}
-
-.prize-icon { font-size: 65px; }
-
-footer {
-  text-align: center;
-  color: #8f9bad;
-  font-size: 11px;
-  letter-spacing: 2px;
-  padding: 25px;
-}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#101827">
+  <title>De kluis · Operatie Pierewaaier</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .vault-intro { max-width:560px; margin:0 auto 18px; }
+    .vault-icon { font-size:clamp(64px,15vw,94px); line-height:1.2; margin:8px 0 12px; filter:drop-shadow(0 8px 12px #0008); }
+    .slots { margin:12px 0 18px; }
+    #code { text-transform:uppercase; }
+    #unlockButton { min-width:190px; }
+    #feedback { min-height:32px; }
+    #prize[hidden] { display:none !important; }
+    #prize { margin-top:26px; padding-top:22px; border-top:1px solid #65758b; animation: prizeIn .8s ease both; }
+    .success-banner { color:#ffe19a; font-size:clamp(30px,7vw,48px); line-height:1.05; margin:12px 0; text-shadow:0 0 22px #e9b94e88; }
+    .jackpot { font-size:clamp(48px,12vw,76px); line-height:1.1; font-weight:900; letter-spacing:4px; color:#f5ca68; text-shadow:0 3px 0 #8e6422, 0 0 30px #f4c75c99; margin:8px 0 18px; }
+    .vault-open { font-size:clamp(72px,18vw,112px); line-height:1.1; margin:8px 0; animation: vaultOpen 1.1s cubic-bezier(.2,.8,.2,1) both; }
+    .prize-copy { max-width:560px; margin:0 auto; font-size:17px; }
+    .prize-highlight { display:inline-block; margin:16px 0; padding:12px 18px; border:2px solid #d6aa52; border-radius:14px; color:#ffe19a; font-weight:900; letter-spacing:1px; font-size:clamp(18px,4vw,24px); }
+    .mission-end { color:#f0c66c; font-weight:bold; letter-spacing:2px; margin-top:22px; font-size:13px; }
+    .confetti { position:fixed; z-index:20; top:-14px; width:10px; height:16px; pointer-events:none; animation: confettiFall var(--duration) linear var(--delay) forwards; transform:rotate(var(--spin)); }
+    .vault-unlocked { border-color:#d6aa52; box-shadow:0 0 0 2px #d6aa5230, 0 0 38px #d6aa5240; }
+    button:disabled, input:disabled { opacity:.65; cursor:default; }
+    @keyframes prizeIn { from {opacity:0; transform:translateY(24px) scale(.97)} to {opacity:1; transform:translateY(0) scale(1)} }
+    @keyframes vaultOpen { 0% {transform:scale(.5) rotate(-18deg); opacity:0} 55% {transform:scale(1.18) rotate(8deg); opacity:1} 100% {transform:scale(1) rotate(0)} }
+    @keyframes confettiFall { to { transform:translate3d(var(--drift),110vh,0) rotate(720deg); opacity:.9 } }
+    @media (prefers-reduced-motion:reduce) {
+      *, *::before, *::after { animation-duration:.01ms !important; animation-iteration-count:1 !important; scroll-behavior:auto !important; }
+    }
+  </style>
 </head>
-
 <body>
-<main class="wrap">
+  <main class="wrap">
+    <header class="hero">
+      <div class="stamp">ALLE AGENTEN VERZAMELD?</div>
+      <h1>De gezamenlijke kluis</h1>
+      <p>Zeven letters. Eén gezamenlijke code.</p>
+    </header>
 
-<header class="hero">
-  <div class="stamp">ALLE AGENTEN VERZAMELD?</div>
-  <h1>De gezamenlijke kluis</h1>
-  <p>Zeven letters. Eén gezamenlijke code.</p>
-</header>
+    <section class="panel vault" id="vaultPanel">
+      <div class="vault-icon" id="vaultIcon" aria-hidden="true">🔐</div>
+      <div class="vault-intro">
+        <p>Agenten, leg de zeven verzamelde letters bij elkaar en vorm de code.</p>
+        <p class="muted">Voer de gezamenlijke code hieronder in. Alle agenten moeten het eens zijn!</p>
+      </div>
+      <form id="unlockForm">
+        <div class="slots" aria-hidden="true">_ _ _ _ _ _ _</div>
+        <label class="small" for="code">DE GEHEIME CODE</label><br>
+        <input id="code" maxlength="7" placeholder="7 letters" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="Gezamenlijke code">
+        <br>
+        <button id="unlockButton" type="submit">OPEN DE KLUIS</button>
+      </form>
+      <div id="feedback" class="feedback" role="status" aria-live="polite"></div>
 
-<section class="panel vault">
+      <section id="prize" hidden aria-live="polite">
+        <div class="vault-open" aria-hidden="true">🏆</div>
+        <h2 class="success-banner">DE KLUIS IS GEOPEND!</h2>
+        <div class="jackpot">JACKPOT!</div>
+        <div style="font-size:clamp(38px,9vw,58px)" aria-hidden="true">🎉 🎁 🎉</div>
+        <div class="prize-copy">
+          <h2>GEFELICITEERD, AGENTEN!</h2>
+          <p>Jullie hebben alle zeven geheime letters verzameld, de aanwijzingen ontcijferd en de gezamenlijke code gekraakt.</p>
+          <p>De organisatie is onder de indruk van jullie speurwerk. En een missie als deze verdient natuurlijk een bijzondere beloning…</p>
+          <div class="prize-highlight">JULLIE HEBBEN SAMEN GEWONNEN!</div>
+          <p>Er ligt één gezamenlijke cadeaubon op jullie te wachten — speciaal voor jullie zevenen.</p>
+          <p>Wat jullie ermee gaan doen, mogen jullie helemaal zelf bepalen!</p>
+          <p><strong>De missie is geslaagd. De samenwerking was uitstekend.</strong></p>
+        </div>
+        <div class="mission-end">EINDE BERICHT · OPERATIE PIEREWAAIER</div>
+      </section>
+    </section>
+    <footer>OPERATIE PIEREWAAIER · EINDE MISSIE</footer>
+  </main>
 
-  <div class="lock">🔐</div>
+  <script>
+    const form = document.getElementById('unlockForm');
+    const codeInput = document.getElementById('code');
+    const feedback = document.getElementById('feedback');
+    const prize = document.getElementById('prize');
+    const panel = document.getElementById('vaultPanel');
+    const button = document.getElementById('unlockButton');
 
-  <p>
-    Leg de zeven verzamelde letters bij elkaar
-    en vorm de gezamenlijke code.
-  </p>
+    function celebrate() {
+      const colors = ['#f0c66c', '#f7e7b0', '#e86b5b', '#79c9a5', '#77a9e8', '#d58be8'];
+      for (let i = 0; i < 90; i++) {
+        const bit = document.createElement('span');
+        bit.className = 'confetti';
+        bit.style.left = Math.random() * 100 + 'vw';
+        bit.style.background = colors[i % colors.length];
+        bit.style.setProperty('--duration', (2.4 + Math.random() * 2.4) + 's');
+        bit.style.setProperty('--delay', (Math.random() * .8) + 's');
+        bit.style.setProperty('--drift', (Math.random() * 220 - 110) + 'px');
+        bit.style.setProperty('--spin', (Math.random() * 180) + 'deg');
+        bit.style.borderRadius = i % 3 === 0 ? '50%' : '2px';
+        document.body.appendChild(bit);
+        bit.addEventListener('animationend', () => bit.remove(), {once:true});
+      }
+    }
 
-  <div class="slots">_ _ _ _ _ _ _</div>
+    form.addEventListener('submit', function(event) {
+      event.preventDefault();
+      const enteredCode = codeInput.value.replace(/\s+/g, '').toUpperCase();
 
-  <p class="label">
-    Vul hier de zeven letters in:
-  </p>
-
-  <form onsubmit="unlock(); return false;">
-    <input
-      id="code"
-      type="text"
-      maxlength="7"
-      placeholder="7 LETTERS"
-      autocomplete="off"
-      autocapitalize="characters"
-      spellcheck="false"
-      aria-label="Vul de zeven letters in"
-      required
-    >
-
-    <button type="submit">Open de kluis</button>
-  </form>
-
-  <div id="feedback" class="feedback" aria-live="polite"></div>
-
-  <div id="prize" class="prize" hidden>
-    <h2 class="success">KLUIS GEOPEND!</h2>
-    <div class="prize-icon">🎉🎁🎉</div>
-    <h2>Missie geslaagd!</h2>
-    <p>
-      Jullie hebben samen één cadeaubon gewonnen!
-    </p>
-    <p><strong>Gefeliciteerd, agenten!</strong></p>
-  </div>
-
-</section>
-
-<footer>
-  OPERATIE PIEREWAAIER · EINDE MISSIE
-</footer>
-
-</main>
-
-<script>
-function unlock() {
-  const input = document.getElementById("code");
-  const code = input.value.trim().toUpperCase();
-  const feedback = document.getElementById("feedback");
-
-  if (code === "JACKPOT") {
-    document.getElementById("prize").hidden = false;
-    feedback.textContent = "";
-    input.disabled = true;
-  } else {
-    feedback.textContent =
-      "De kluis blijft gesloten. Controleer de zeven letters en probeer opnieuw.";
-  }
-}
-</script>
-
+      if (enteredCode === 'JACKPOT') {
+        prize.hidden = false;
+        feedback.textContent = '';
+        codeInput.disabled = true;
+        button.disabled = true;
+        button.textContent = 'KLUIS GEOPEND!';
+        panel.classList.add('vault-unlocked');
+        document.getElementById('vaultIcon').textContent = '🔓';
+        celebrate();
+        setTimeout(() => prize.scrollIntoView({behavior:'smooth', block:'center'}), 180);
+      } else {
+        feedback.textContent = 'De kluis blijft gesloten. Controleer de zeven letters en probeer opnieuw.';
+        codeInput.focus();
+        codeInput.select();
+      }
+    });
+  </script>
 </body>
 </html>
